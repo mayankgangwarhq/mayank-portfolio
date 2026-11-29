@@ -29,7 +29,7 @@ All four projects are structured in a single data store (`src/data/portfolioData
 1. **Jivexa Health** (`HealthTech | AI | Digital Healthcare`)
    - **Tagline:** *"AI-Powered Health. Connected Care."*
    - **Status:** `Live Prototype / Testing`
-   - **Live Link:** [https://jivexa-one.vercel.app/](https://jivexa-one.vercel.app/)
+   - **Live Link:** [https://jivexa-mvp.vercel.app/](https://jivexa-mvp.vercel.app/)
    - **Identity:** Emerald-green and teal healthcare aesthetic with official brand crest.
    - **Important Notice:** Explicitly framed as an informational clinical support tool, not a replacement for qualified medical professionals.
 
