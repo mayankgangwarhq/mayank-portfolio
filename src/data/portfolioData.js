@@ -102,7 +102,7 @@ export const projectsData = [
       "Care workflow connectivity & doctor discovery concept",
       "Secure, privacy-conscious data presentation"
     ],
-    url: "https://jivexa-mvp.vercel.app/",
+    url: "https://jivexahealth.com",
     hasLiveUrl: true,
     actionLabel: "View Project"
   },
@@ -288,7 +288,7 @@ export const journeyData = {
       title: "Developing the Jivexa Health Prototype",
       subtitle: "Digital Healthcare Exploration",
       description:
-        "Founded and built the first working prototype for Jivexa Health (deployed live at jivexa-mvp.vercel.app), exploring how conversational AI interfaces can make medical records and health information easier to navigate for everyday people.",
+        "Founded and built the first working prototype for Jivexa Health (deployed live at jivexahealth.com), exploring how conversational AI interfaces can make medical records and health information easier to navigate for everyday people.",
       tag: "HealthTech Milestone",
       current: false
     },

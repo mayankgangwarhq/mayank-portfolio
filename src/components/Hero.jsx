@@ -380,7 +380,7 @@ export const Hero = () => {
                     </div>
                   </div>
                   <a
-                    href="https://jivexa-mvp.vercel.app/"
+                    href="https://jivexahealth.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-white border border-[#A7F3D0] text-[#0D9488] hover:bg-[#0D9488] hover:text-white transition-all shadow-2xs"
