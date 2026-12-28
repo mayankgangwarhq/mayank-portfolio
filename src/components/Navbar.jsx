@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MGMonogram } from './ProjectLogos';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Calendar } from 'lucide-react';
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -17,6 +17,11 @@ export const Navbar = () => {
     { name: 'Journey', href: '#journey' },
     { name: 'Vision', href: '#vision' },
     { name: 'Contact', href: '#contact' },
+    {
+      name: 'Meet Mayank',
+      href: 'https://meet-mayank-gangwar.vercel.app/',
+      external: true,
+    },
   ];
 
   useEffect(() => {
@@ -81,15 +86,22 @@ export const Navbar = () => {
             aria-label="Main Navigation"
           >
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const isActive = !link.external && activeSection === link.href.substring(1);
               return (
-                <a
+                <motion.a
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] z-10 ${
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  whileHover={link.external ? { y: -1.5, scale: 1.03 } : undefined}
+                  whileTap={link.external ? { scale: 0.97 } : undefined}
+                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] z-10 ${
                     isActive
                       ? 'text-[#2563EB] font-semibold'
-                      : 'text-[#475569] hover:text-[#0F172A]'
+                      : link.external
+                        ? 'text-[#2563EB] hover:text-[#1D4ED8] hover:bg-white/90 hover:shadow-2xs group/meet'
+                        : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
                   {isActive && (
@@ -99,8 +111,11 @@ export const Navbar = () => {
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
-                  {link.name}
-                </a>
+                  {link.external && (
+                    <Calendar className="w-3.5 h-3.5 text-[#2563EB] shrink-0 transition-transform duration-200 group-hover/meet:scale-110 group-hover/meet:-rotate-6" />
+                  )}
+                  <span>{link.name}</span>
+                </motion.a>
               );
             })}
           </nav>
@@ -160,22 +175,31 @@ export const Navbar = () => {
                 <span>Jaipur, India</span>
               </div>
               {navLinks.map((link, idx) => {
-                const isActive = activeSection === link.href.substring(1);
+                const isActive = !link.external && activeSection === link.href.substring(1);
                 return (
                   <motion.a
                     key={link.name}
                     href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
+                    whileHover={link.external ? { x: 4, transition: { duration: 0.18, ease: 'easeOut' } } : undefined}
+                    whileTap={link.external ? { scale: 0.98, transition: { duration: 0.1 } } : undefined}
                     transition={{ delay: idx * 0.04 }}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-[#EFF6FF] text-[#2563EB] font-semibold border-l-4 border-[#2563EB]'
-                        : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                        : link.external
+                          ? 'text-[#2563EB] hover:bg-[#EFF6FF]/70 hover:text-[#1D4ED8] group/meet-mobile'
+                          : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                     }`}
                   >
-                    {link.name}
+                    {link.external && (
+                      <Calendar className="w-4 h-4 text-[#2563EB] shrink-0 transition-transform duration-200 group-hover/meet-mobile:scale-110" />
+                    )}
+                    <span>{link.name}</span>
                   </motion.a>
                 );
               })}
